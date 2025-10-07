@@ -147,40 +147,43 @@ const MovieModal = ({ movie, mediaType, isOpen, onClose }) => {
           </div>
 
           {/* Details Section */}
-          <div className="p-8 space-y-6">
+          <div className="p-8 md:p-12 space-y-6">
             {loading ? (
-              <div className="text-center py-8">
-                <p>Loading details...</p>
+              <div className="text-center py-12">
+                <p className="text-gray-400 text-lg">Loading details...</p>
               </div>
             ) : (
               <>
-                <div className="flex items-start space-x-8">
-                  <div className="flex-1 space-y-4">
-                    <div className="flex items-center space-x-4 text-sm">
-                      <span className="text-green-500 font-semibold">
+                <div className="flex flex-col lg:flex-row items-start lg:space-x-12 space-y-6 lg:space-y-0">
+                  <div className="flex-1 space-y-5">
+                    <div className="flex items-center flex-wrap gap-4 text-sm md:text-base">
+                      <span className="text-green-400 font-bold text-lg">
                         {Math.round(details?.vote_average * 10)}% Match
                       </span>
-                      <span className="text-gray-300">
+                      <span className="text-gray-200 font-medium">
                         {details?.release_date?.substring(0, 4) || details?.first_air_date?.substring(0, 4)}
                       </span>
                       {details?.runtime && (
-                        <span className="text-gray-300">
+                        <span className="border border-gray-500 px-2 py-0.5 text-gray-300 text-xs rounded">
                           {Math.floor(details.runtime / 60)}h {details.runtime % 60}m
                         </span>
                       )}
                       {details?.number_of_seasons && (
-                        <span className="text-gray-300">
+                        <span className="border border-gray-500 px-2 py-0.5 text-gray-300 text-xs rounded">
                           {details.number_of_seasons} Season{details.number_of_seasons > 1 ? 's' : ''}
                         </span>
                       )}
+                      <span className="border border-gray-500 px-2 py-0.5 text-gray-300 text-xs rounded">
+                        HD
+                      </span>
                     </div>
-                    <p className="text-gray-300 leading-relaxed">{details?.overview}</p>
+                    <p className="text-gray-300 leading-relaxed text-base md:text-lg">{details?.overview}</p>
                   </div>
 
-                  <div className="flex-shrink-0 space-y-3 text-sm">
+                  <div className="flex-shrink-0 space-y-4 text-sm">
                     {details?.genres && details.genres.length > 0 && (
                       <div>
-                        <span className="text-gray-400">Genres: </span>
+                        <span className="text-gray-400 font-semibold">Genres: </span>
                         <span className="text-white">
                           {details.genres.map((g) => g.name).join(', ')}
                         </span>
@@ -188,8 +191,14 @@ const MovieModal = ({ movie, mediaType, isOpen, onClose }) => {
                     )}
                     {details?.vote_average && (
                       <div>
-                        <span className="text-gray-400">Rating: </span>
-                        <span className="text-white">{details.vote_average.toFixed(1)}/10</span>
+                        <span className="text-gray-400 font-semibold">Rating: </span>
+                        <span className="text-white font-bold">{details.vote_average.toFixed(1)}/10</span>
+                      </div>
+                    )}
+                    {details?.vote_count && (
+                      <div>
+                        <span className="text-gray-400 font-semibold">Votes: </span>
+                        <span className="text-white">{details.vote_count.toLocaleString()}</span>
                       </div>
                     )}
                   </div>
