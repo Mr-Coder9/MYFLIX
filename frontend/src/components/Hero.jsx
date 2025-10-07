@@ -27,7 +27,7 @@ const Hero = ({ onOpenModal }) => {
 
   if (loading || !featured) {
     return (
-      <div className="relative h-[80vh] bg-black flex items-center justify-center">
+      <div className="relative h-[90vh] bg-black flex items-center justify-center mb-8">
         <div className="text-white text-xl">Loading...</div>
       </div>
     );
