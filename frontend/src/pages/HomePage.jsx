@@ -83,7 +83,7 @@ const HomePage = () => {
       <Navbar />
       <Hero onOpenModal={handleOpenModal} />
       
-      <div className="relative -mt-40 z-20 space-y-8 pb-16">
+      <div className="relative z-20 space-y-8 pb-16">
         <MovieRow
           title="Trending Now"
           movies={content.trending}
