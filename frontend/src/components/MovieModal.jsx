@@ -11,6 +11,7 @@ const MovieModal = ({ movie, mediaType, isOpen, onClose }) => {
   const [loading, setLoading] = useState(true);
   const [isInMyList, setIsInMyList] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
