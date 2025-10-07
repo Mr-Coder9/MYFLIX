@@ -57,7 +57,7 @@ const Navbar = () => {
         </div>
 
         {/* Right section */}
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-5">
           {/* Search */}
           <div className="relative">
             {showSearch ? (
@@ -67,7 +67,7 @@ const Navbar = () => {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Titles, people, genres"
-                  className="bg-black/90 border border-white text-white px-4 py-1 w-64 focus:outline-none focus:border-gray-400 transition"
+                  className="bg-black/95 border border-gray-400 text-white px-4 py-2 w-64 rounded focus:outline-none focus:border-white transition"
                   autoFocus
                   onBlur={() => {
                     if (!searchQuery) {
@@ -76,23 +76,23 @@ const Navbar = () => {
                   }}
                 />
                 <Search
-                  className="text-white w-6 h-6 cursor-pointer ml-2"
+                  className="text-white w-6 h-6 cursor-pointer ml-2 hover:text-gray-300 transition"
                   onClick={() => setShowSearch(false)}
                 />
               </form>
             ) : (
               <Search
-                className="text-white w-6 h-6 cursor-pointer hover:text-gray-300 transition"
+                className="text-white w-6 h-6 cursor-pointer hover:text-gray-300 transition hover:scale-110"
                 onClick={() => setShowSearch(true)}
               />
             )}
           </div>
 
-          <Bell className="text-white w-6 h-6 cursor-pointer hover:text-gray-300 transition hidden md:block" />
+          <Bell className="text-white w-6 h-6 cursor-pointer hover:text-gray-300 transition hover:scale-110 hidden md:block" />
           
-          <div className="flex items-center space-x-2 cursor-pointer">
-            <div className="w-8 h-8 bg-red-600 rounded flex items-center justify-center">
-              <span className="text-white text-sm font-semibold">M</span>
+          <div className="flex items-center space-x-2 cursor-pointer hover:opacity-80 transition">
+            <div className="w-9 h-9 bg-gradient-to-br from-red-600 to-red-700 rounded flex items-center justify-center shadow-lg">
+              <span className="text-white text-sm font-bold">M</span>
             </div>
             <ChevronDown className="text-white w-4 h-4 hidden md:block" />
           </div>
