@@ -1,2 +1,1 @@
-# MYFLIX
-cloneofnetflix
+# Here are your Instructions
