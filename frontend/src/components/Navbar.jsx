@@ -27,29 +27,30 @@ const Navbar = () => {
   return (
     <nav
       className={`fixed top-0 w-full z-50 transition-all duration-500 ${
-        isScrolled ? 'bg-black' : 'bg-gradient-to-b from-black/80 to-transparent'
+        isScrolled ? 'bg-black shadow-lg' : 'bg-gradient-to-b from-black via-black/70 to-transparent'
       }`}
     >
-      <div className="flex items-center justify-between px-4 md:px-12 py-4">
+      <div className="flex items-center justify-between px-4 md:px-12 py-5">
         {/* Left section */}
-        <div className="flex items-center space-x-8">
+        <div className="flex items-center space-x-10">
           <h1
-            className="text-red-600 text-3xl font-bold cursor-pointer tracking-tight"
+            className="text-red-600 text-3xl md:text-4xl font-black cursor-pointer tracking-tighter hover:text-red-500 transition-colors"
             onClick={() => navigate('/')}
+            style={{ fontFamily: 'Impact, sans-serif' }}
           >
             MYFLIX
           </h1>
-          <div className="hidden md:flex space-x-6">
-            <a href="/" className="text-white hover:text-gray-300 transition text-sm">
+          <div className="hidden md:flex space-x-8">
+            <a href="/" className="text-white hover:text-gray-300 transition-colors text-sm font-semibold">
               Home
             </a>
-            <a href="/" className="text-white hover:text-gray-300 transition text-sm">
+            <a href="/" className="text-white hover:text-gray-300 transition-colors text-sm font-semibold">
               TV Shows
             </a>
-            <a href="/" className="text-white hover:text-gray-300 transition text-sm">
+            <a href="/" className="text-white hover:text-gray-300 transition-colors text-sm font-semibold">
               Movies
             </a>
-            <a href="/mylist" className="text-white hover:text-gray-300 transition text-sm">
+            <a href="/mylist" className="text-white hover:text-gray-300 transition-colors text-sm font-semibold">
               My List
             </a>
           </div>
