@@ -39,7 +39,7 @@ const Hero = ({ onOpenModal }) => {
   };
 
   return (
-    <div className="relative h-[80vh] w-full">
+    <div className="relative h-[85vh] w-full">
       {/* Background Image */}
       <div className="absolute inset-0">
         <img
@@ -47,43 +47,46 @@ const Hero = ({ onOpenModal }) => {
           alt={featured.title || featured.name}
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/50 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
       </div>
 
       {/* Content */}
-      <div className="relative h-full flex items-center px-4 md:px-12">
-        <div className="max-w-2xl space-y-4">
-          <h1 className="text-4xl md:text-6xl font-bold text-white drop-shadow-lg">
+      <div className="relative h-full flex items-center px-4 md:px-12 z-10">
+        <div className="max-w-2xl space-y-5 pb-12">
+          <h1 className="text-5xl md:text-7xl font-bold text-white drop-shadow-2xl tracking-tight">
             {featured.title || featured.name}
           </h1>
           
           <div className="flex items-center space-x-4 text-sm md:text-base">
-            <span className="text-green-500 font-semibold">
+            <span className="text-green-400 font-bold text-lg">
               {Math.round(featured.vote_average * 10)}% Match
             </span>
-            <span className="text-gray-300">
+            <span className="text-gray-200 font-medium">
               {featured.release_date?.substring(0, 4) || featured.first_air_date?.substring(0, 4)}
+            </span>
+            <span className="border border-gray-400 px-2 py-0.5 text-gray-300 text-xs">
+              HD
             </span>
           </div>
 
-          <p className="text-white text-base md:text-lg drop-shadow-lg leading-relaxed">
+          <p className="text-white text-lg md:text-xl drop-shadow-2xl leading-relaxed font-light max-w-xl">
             {truncateText(featured.overview, 200)}
           </p>
 
-          <div className="flex space-x-3 pt-2">
+          <div className="flex space-x-4 pt-4">
             <Button
               onClick={() => onOpenModal(featured, 'movie')}
-              className="bg-white text-black hover:bg-gray-200 px-8 py-6 text-lg font-semibold flex items-center space-x-2 transition-all"
+              className="bg-white text-black hover:bg-white/80 px-10 py-3 rounded text-xl font-bold flex items-center space-x-3 transition-all shadow-lg hover:scale-105"
             >
-              <Play className="w-6 h-6 fill-current" />
+              <Play className="w-7 h-7 fill-current" />
               <span>Play</span>
             </Button>
             <Button
               onClick={() => onOpenModal(featured, 'movie')}
-              className="bg-gray-500/70 text-white hover:bg-gray-500/50 px-8 py-6 text-lg font-semibold flex items-center space-x-2 transition-all"
+              className="bg-gray-600/80 text-white hover:bg-gray-600/60 px-10 py-3 rounded text-xl font-bold flex items-center space-x-3 transition-all backdrop-blur-sm shadow-lg hover:scale-105"
             >
-              <Info className="w-6 h-6" />
+              <Info className="w-7 h-7" />
               <span>More Info</span>
             </Button>
           </div>
