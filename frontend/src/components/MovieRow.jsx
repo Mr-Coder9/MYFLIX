@@ -51,23 +51,41 @@ const MovieRow = ({ title, movies, onMovieClick }) => {
       <div
         ref={rowRef}
         onScroll={handleScroll}
-        className="flex space-x-2 overflow-x-scroll scrollbar-hide scroll-smooth"
+        className="flex space-x-2 md:space-x-3 overflow-x-scroll scrollbar-hide scroll-smooth"
       >
         {movies.map((movie) => (
           <div
             key={movie.id}
             onClick={() => onMovieClick(movie)}
-            className="min-w-[150px] md:min-w-[200px] lg:min-w-[250px] cursor-pointer transition-all duration-300 hover:scale-105 hover:z-10"
+            onMouseEnter={() => setHoveredMovie(movie.id)}
+            onMouseLeave={() => setHoveredMovie(null)}
+            className="min-w-[150px] md:min-w-[200px] lg:min-w-[250px] cursor-pointer transition-all duration-300 hover:scale-110 hover:z-10 relative"
           >
-            <img
-              src={getImageUrl(movie.poster_path || movie.backdrop_path, 'w500')}
-              alt={movie.title || movie.name}
-              className="w-full h-[225px] md:h-[300px] lg:h-[375px] object-cover rounded-md shadow-lg"
-              loading="lazy"
-            />
-            <p className="text-white text-sm mt-2 line-clamp-1">
-              {movie.title || movie.name}
-            </p>
+            <div className="relative overflow-hidden rounded-md shadow-2xl">
+              <img
+                src={getImageUrl(movie.poster_path || movie.backdrop_path, 'w500')}
+                alt={movie.title || movie.name}
+                className="w-full h-[225px] md:h-[300px] lg:h-[375px] object-cover"
+                loading="lazy"
+              />
+              {hoveredMovie === movie.id && (
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                  <div className="space-y-1">
+                    <p className="text-white text-sm font-semibold line-clamp-2">
+                      {movie.title || movie.name}
+                    </p>
+                    <div className="flex items-center space-x-2 text-xs">
+                      <span className="text-green-400 font-semibold">
+                        {Math.round(movie.vote_average * 10)}%
+                      </span>
+                      <span className="text-gray-300">
+                        {movie.release_date?.substring(0, 4) || movie.first_air_date?.substring(0, 4)}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         ))}
       </div>
