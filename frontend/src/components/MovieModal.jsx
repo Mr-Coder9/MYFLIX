@@ -89,41 +89,17 @@ const MovieModal = ({ movie, mediaType, isOpen, onClose }) => {
           </button>
 
           {/* Hero Section with Trailer/Image */}
-          <div className="relative aspect-video">
-            {trailer && !loading ? (
+          <div className="relative aspect-video bg-black">
+            {isPlaying && trailer ? (
               <div className="relative w-full h-full">
                 <iframe
-                  src={`https://www.youtube.com/embed/${trailer.key}?autoplay=1&mute=${isMuted ? 1 : 0}&controls=0&modestbranding=1`}
+                  key={`${trailer.key}-${isMuted}`}
+                  src={`https://www.youtube.com/embed/${trailer.key}?autoplay=1&mute=${isMuted ? 1 : 0}&controls=1&modestbranding=1&rel=0`}
                   className="w-full h-full"
                   allow="autoplay; encrypted-media"
                   allowFullScreen
+                  title="Movie Trailer"
                 />
-                <div className="absolute bottom-24 left-8 space-y-4">
-                  <h1 className="text-4xl font-bold drop-shadow-lg">
-                    {details?.title || details?.name}
-                  </h1>
-                  <div className="flex space-x-3">
-                    <Button className="bg-white text-black hover:bg-gray-200 px-6 py-2 flex items-center space-x-2">
-                      <Play className="w-5 h-5 fill-current" />
-                      <span>Play</span>
-                    </Button>
-                    <button
-                      onClick={toggleMyList}
-                      className="bg-zinc-800/80 hover:bg-zinc-700 border-2 border-gray-500 rounded-full p-2 transition"
-                    >
-                      <Plus className={`w-5 h-5 ${isInMyList ? 'rotate-45' : ''} transition-transform`} />
-                    </button>
-                    <button className="bg-zinc-800/80 hover:bg-zinc-700 border-2 border-gray-500 rounded-full p-2 transition">
-                      <ThumbsUp className="w-5 h-5" />
-                    </button>
-                  </div>
-                </div>
-                <button
-                  onClick={() => setIsMuted(!isMuted)}
-                  className="absolute bottom-24 right-8 bg-zinc-800/80 hover:bg-zinc-700 border-2 border-gray-500 rounded-full p-2 transition"
-                >
-                  {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
-                </button>
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent pointer-events-none" />
               </div>
             ) : (
@@ -131,24 +107,39 @@ const MovieModal = ({ movie, mediaType, isOpen, onClose }) => {
                 <img
                   src={getImageUrl(movie.backdrop_path || movie.poster_path, 'original')}
                   alt={movie.title || movie.name}
-                  className="w-full object-cover"
+                  className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent" />
-                <div className="absolute bottom-8 left-8 space-y-4">
-                  <h1 className="text-4xl font-bold drop-shadow-lg">
+                <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/50 to-transparent" />
+                <div className="absolute bottom-12 left-8 right-8 space-y-6">
+                  <h1 className="text-3xl md:text-5xl font-bold drop-shadow-2xl">
                     {movie.title || movie.name}
                   </h1>
-                  <div className="flex space-x-3">
-                    <Button className="bg-white text-black hover:bg-gray-200 px-6 py-2 flex items-center space-x-2">
-                      <Play className="w-5 h-5 fill-current" />
-                      <span>Play</span>
+                  <div className="flex flex-wrap gap-3">
+                    <Button 
+                      onClick={() => setIsPlaying(true)}
+                      className="bg-white text-black hover:bg-white/90 px-8 py-3 rounded flex items-center space-x-2 text-lg font-bold shadow-xl hover:scale-105 transition-all"
+                    >
+                      <Play className="w-6 h-6 fill-current" />
+                      <span>Play Trailer</span>
                     </Button>
                     <button
                       onClick={toggleMyList}
-                      className="bg-zinc-800/80 hover:bg-zinc-700 border-2 border-gray-500 rounded-full p-2 transition"
+                      className="bg-zinc-800/90 hover:bg-zinc-700 border-2 border-gray-400 rounded-full p-3 transition hover:scale-110 shadow-lg"
+                      title={isInMyList ? 'Remove from My List' : 'Add to My List'}
                     >
-                      <Plus className={`w-5 h-5 ${isInMyList ? 'rotate-45' : ''} transition-transform`} />
+                      <Plus className={`w-6 h-6 ${isInMyList ? 'rotate-45' : ''} transition-transform`} />
                     </button>
+                    <button className="bg-zinc-800/90 hover:bg-zinc-700 border-2 border-gray-400 rounded-full p-3 transition hover:scale-110 shadow-lg">
+                      <ThumbsUp className="w-6 h-6" />
+                    </button>
+                    {trailer && !isPlaying && (
+                      <button
+                        onClick={() => setIsMuted(!isMuted)}
+                        className="bg-zinc-800/90 hover:bg-zinc-700 border-2 border-gray-400 rounded-full p-3 transition hover:scale-110 shadow-lg ml-auto"
+                      >
+                        {isMuted ? <VolumeX className="w-6 h-6" /> : <Volume2 className="w-6 h-6" />}
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
