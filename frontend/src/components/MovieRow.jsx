@@ -40,7 +40,7 @@ const MovieRow = ({ title, movies, onMovieClick }) => {
       {showLeftArrow && (
         <button
           onClick={() => scroll('left')}
-          className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-black/60 hover:bg-black/80 text-white p-2 md:p-4 opacity-0 group-hover:opacity-100 transition-all duration-300"
+          className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-30 bg-black/80 hover:bg-black text-white p-3 md:p-4 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-2xl hover:scale-110"
           style={{ marginTop: '1rem' }}
         >
           <ChevronLeft className="w-6 h-6 md:w-8 md:h-8" />
