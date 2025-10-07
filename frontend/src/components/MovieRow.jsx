@@ -6,6 +6,7 @@ const MovieRow = ({ title, movies, onMovieClick }) => {
   const rowRef = useRef(null);
   const [showLeftArrow, setShowLeftArrow] = useState(false);
   const [showRightArrow, setShowRightArrow] = useState(true);
+  const [hoveredMovie, setHoveredMovie] = useState(null);
 
   const handleScroll = () => {
     if (rowRef.current) {
@@ -32,8 +33,8 @@ const MovieRow = ({ title, movies, onMovieClick }) => {
   if (!movies || movies.length === 0) return null;
 
   return (
-    <div className="relative group px-4 md:px-12 mb-8">
-      <h2 className="text-white text-xl md:text-2xl font-semibold mb-4">{title}</h2>
+    <div className="relative group px-4 md:px-12 mb-10">
+      <h2 className="text-white text-xl md:text-2xl font-bold mb-5 tracking-tight">{title}</h2>
       
       {/* Left Arrow */}
       {showLeftArrow && (
